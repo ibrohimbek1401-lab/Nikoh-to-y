@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="uz">
+<!--
+  TAHRIRLASH UCHUN QO'LLANMA (guests don't see this comment):
+  1. Ism-familiyalarni almashtiring: pastda "i18n" obyektidagi "groom"/"bride" qatorlarini toping.
+  2. Sanani o'zgartirish: pastdagi <script> ichida "const WEDDING_DATE = ..." qatorini toping.
+  3. Manzil/restoran: i18n ichidagi "venueName"/"venueAddr" qatorlari, hozircha "aniqlashtiriladi" deb qo'yilgan.
+  4. WhatsApp raqami: <script> ichida "const WA_NUMBER = ..." qatorini toping (+998... formatida, boshida + belgisisiz, faqat raqamlar).
+  5. Xarita linki: "MAP_URL" o'zgaruvchisi.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikoh to'yi taklifnomasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=PT+Serif:ital@0;1&family=Montserrat:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-950:#26080c;
+    --maroon-900:#360d13;
+    --maroon-800:#551620;
+    --maroon-600:#7d1f2c;
+    --gold-400:#cda854;
+    --gold-300:#ddc07a;
+    --gold-200:#ecdcae;
+    --ivory-50:#f8f1e4;
+    --ivory-100:#f1e6d2;
+    --ink-900:#241012;
+    --line: rgba(205,168,84,0.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--maroon-950);
+    color:var(--ivory-50);
+    font-family:'PT Serif', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  .langbar{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:center; gap:6px;
+    padding:10px 8px;
+    background:linear-gradient(180deg, rgba(38,8,12,0.92), rgba(38,8,12,0));
+    pointer-events:none;
+  }
+  .langbar button{
+    pointer-events:auto;
+    font-family:'Montserrat', sans-serif;
+    font-size:11px; letter-spacing:0.12em;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--gold-300);
+    padding:6px 12px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background 0.2s, color 0.2s;
+  }
+  .langbar button:focus-visible{ outline:2px solid var(--gold-300); outline-offset:2px; }
+  .langbar button.active{
+    background:var(--gold-400);
+    color:var(--maroon-950);
+    border-color:var(--gold-400);
+  }
+
+  section{
+    padding:96px 24px;
+    max-width:560px;
+    margin:0 auto;
+    text-align:center;
+    position:relative;
+  }
+
+  /* HERO */
+  .hero{ min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:64px; }
+  .bismillah{
+    font-family:'Amiri', serif;
+    font-size:clamp(22px,6vw,32px);
+    color:var(--gold-300);
+    margin-bottom:36px;
+    opacity:0;
+    animation: fadeIn 1.2s ease forwards 0.2s;
+  }
+  .eyebrow{
+    font-family:'Montserrat', sans-serif;
+    font-size:11px; letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold-300); opacity:0.85;
+    margin-bottom:14px;
+    opacity:0; animation: fadeUp 0.9s ease forwards 0.6s;
+  }
+  .names{
+    font-family:'Yeseva One', serif;
+    font-size:clamp(30px,8vw,46px);
+    line-height:1.25;
+    color:var(--ivory-50);
+    margin:0 0 8px;
+    opacity:0; animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+  .amp{ color:var(--gold-400); font-family:'Amiri', serif; font-size:0.7em; }
+  .intro-line{
+    font-style:italic; color:var(--ivory-100); font-size:15px; max-width:340px; margin:14px auto 0;
+    opacity:0; animation: fadeUp 0.9s ease forwards 1.2s;
+  }
+  .scroll-cue{
+    margin-top:44px; font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:0.3em;
+    color:var(--gold-300); text-transform:uppercase;
+    opacity:0; animation: fadeUp 0.9s ease forwards 1.6s, bob 2.2s ease-in-out infinite 1.6s;
+  }
+
+  @keyframes fadeIn{ to{opacity:1;} }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  /* shared reveal-on-scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .divider{ width:64px; height:1px; background:var(--gold-400); margin:0 auto 28px; opacity:0.7; }
+  .corner{ width:34px; height:34px; margin:0 auto 18px; opacity:0.8; }
+
+  .verse-ar{ font-family:'Amiri', serif; font-size:clamp(18px,5vw,22px); color:var(--gold-200); line-height:2; margin-bottom:16px; }
+  .verse-tr{ font-style:italic; font-size:14px; color:var(--ivory-100); max-width:420px; margin:0 auto; line-height:1.9; }
+
+  h2.section-title{
+    font-family:'Yeseva One', serif; font-weight:400;
+    font-size:clamp(24px,6vw,30px); color:var(--gold-200); margin:0 0 22px;
+  }
+
+  /* DATE / calendar card */
+  .date-card{
+    background:var(--ivory-50); color:var(--ink-900);
+    border-radius:4px; padding:34px 20px; margin-top:8px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+  .date-month{ font-family:'Yeseva One',serif; font-size:20px; color:var(--maroon-800); margin-bottom:14px; }
+  .date-big{ font-family:'Yeseva One',serif; font-size:56px; color:var(--maroon-800); line-height:1; }
+  .date-weekday{ font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--maroon-600); margin-top:8px;}
+  .countdown{ display:flex; justify-content:center; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .cd-box{ min-width:64px; }
+  .cd-num{ font-family:'Yeseva One',serif; font-size:26px; color:var(--maroon-800); border:1px solid var(--maroon-600); border-radius:50%; width:64px; height:64px; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; }
+  .cd-label{ font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--maroon-600); }
+
+  /* venue */
+  .venue-name{ font-family:'Yeseva One',serif; font-size:22px; color:var(--gold-200); margin-bottom:6px; }
+  .venue-addr{ color:var(--ivory-100); font-size:15px; margin-bottom:26px; }
+  .map-btn{
+    display:inline-block; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--maroon-950); background:var(--gold-400); padding:14px 30px; border-radius:999px; text-decoration:none;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .map-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(205,168,84,0.3); }
+
+  /* dress code */
+  .palette{ display:flex; justify-content:center; gap:14px; margin:22px 0 20px; }
+  .swatch{ width:36px; height:36px; border-radius:50%; border:2px solid var(--gold-300); }
+  .dress-text{ color:var(--ivory-100); font-size:15px; line-height:1.8; max-width:400px; margin:0 auto; }
+
+  /* rsvp */
+  .wa-btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:22px;
+    font-family:'Montserrat',sans-serif; font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--maroon-950); background:var(--gold-400); padding:15px 28px; border-radius:999px; text-decoration:none;
+  }
+  .wa-btn:hover{ background:var(--gold-300); }
+
+  footer{ text-align:center; padding:50px 24px 70px; font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.2em; color:var(--gold-300); opacity:0.7; }
+</style>
+</head>
+<body>
+
+<div class="langbar" role="group" aria-label="Til tanlash">
+  <button data-lang="uz" class="active">UZ</button>
+  <button data-lang="ru">RU</button>
+  <button data-lang="cz">CZ</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+  <div class="eyebrow" data-i18n="eyebrow">Nikoh to'yi</div>
+  <h1 class="names"><span id="groomName">[Kuyov ismi]</span> <span class="amp">و</span> <span id="brideName">[Kelin ismi]</span></h1>
+  <p class="intro-line" data-i18n="introLine">Alloh taolo yaratgan ikki qalbning nikohiga guvoh bo'lishingizni so'raymiz</p>
+  <div class="scroll-cue" data-i18n="scrollCue">Pastga suring</div>
+</section>
+
+<!-- VERSE -->
+<section class="reveal">
+  <div class="corner">
+    <svg viewBox="0 0 40 40"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="none" stroke="#cda854" stroke-width="1"/></svg>
+  </div>
+  <div class="verse-ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div>
+  <p class="verse-tr" data-i18n="verseTr">Alloh sizlar uchun o'zlaringizdan juftlar yaratdi — ularda oromingiz bo'lsin deb — va orangizga mehr hamda rahm-shafqat qo'ydi. (Rum surasi, 21-oyat mazmuni)</p>
+</section>
+
+<!-- DATE -->
+<section class="reveal">
+  <div class="divider"></div>
+  <h2 class="section-title" data-i18n="dateTitle">Tadbir sanasi</h2>
+  <div class="date-card">
+    <div class="date-month" id="dateMonth">Oy — Yil</div>
+    <div class="date-big" id="dateDay">--</div>
+    <div class="date-weekday" id="dateWeekday" data-i18n="dateSoon">Sana aniqlashtiriladi</div>
+    <div class="countdown" id="countdown" hidden>
+      <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-label" data-i18n="cdDays">Kun</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-label" data-i18n="cdHours">Soat</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-label" data-i18n="cdMins">Daqiqa</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-label" data-i18n="cdSecs">Soniya</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section class="reveal">
+  <div class="divider"></div>
+  <h2 class="section-title" data-i18n="venueTitle">Manzil</h2>
+  <div class="venue-name" data-i18n="venueName">Restoran nomi keyinroq e'lon qilinadi</div>
+  <div class="venue-addr" data-i18n="venueAddr">Manzil aniqlashtirilgach shu yerda ko'rsatiladi</div>
+  <a class="map-btn" id="mapBtn" href="#" data-i18n="mapBtn" target="_blank" rel="noopener">Xaritada ko'rish</a>
+</section>
+
+<!-- RSVP -->
+<section class="reveal">
+  <div class="divider"></div>
+  <h2 class="section-title" data-i18n="rsvpTitle">Tashrifni tasdiqlash</h2>
+  <p class="dress-text" data-i18n="rsvpText">Savol, tilak yoki tashrifingizni tasdiqlash uchun tashkilotchimizga yozing</p>
+  <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">
+    <span>WhatsApp</span>
+  </a>
+</section>
+
+<footer data-i18n="footer">Sizni kutamiz, In sha Alloh</footer>
+
+<script>
+(function(){
+  // ====== TAHRIRLASH UCHUN O'ZGARUVCHILAR ======
+  const WEDDING_DATE = new Date('2026-08-30T18:00:00'); // 30-avgust 2026, soat vaqtini xohlasangiz o'zgartiring
+  const WA_NUMBER = ''; // masalan: '998901234567' (+ belgisisiz) — tashkilotchi raqamini shu yerga yozing
+  const MAP_URL = 'https://maps.app.goo.gl/8eY7Qs59ufEarmd86?g_st=it';
+  const GROOM = { uz:'Azizxon', ru:'Азизхон', cz:'Azizchon', en:'Azizkhon' };
+  const BRIDE = { uz:'Marjona', ru:'Маржона', cz:'Maržona', en:'Marjona' };
+  // ================================================
+
+  const i18n = {
+    uz:{ eyebrow:"Nikoh to'yi", introLine:"Alloh taolo yaratgan ikki qalbning nikohiga guvoh bo'lishingizni so'raymiz",
+      scrollCue:"Pastga suring", verseTr:"Alloh sizlar uchun o'zlaringizdan juftlar yaratdi — ularda oromingiz bo'lsin deb — va orangizga mehr hamda rahm-shafqat qo'ydi. (Rum surasi, 21-oyat mazmuni)",
+      dateTitle:"Tadbir sanasi", dateSoon:"Sana aniqlashtiriladi", cdDays:"Kun", cdHours:"Soat", cdMins:"Daqiqa", cdSecs:"Soniya",
+      venueTitle:"Manzil", venueName:"To'y marosimi manzili", venueAddr:"Aniq manzilni pastdagi tugma orqali xaritada ko'rishingiz mumkin", mapBtn:"Xaritada ko'rish",
+      dressTitle:"Kiyinish uslubi", dressText:"Bizga eng muhimi — sizning tashrifingiz. Bordo va oltin ranglar ohangida, odob-axloq va Islom qoidalariga mos, salobatli kiyinishingizni so'raymiz.",
+      rsvpTitle:"Tashrifni tasdiqlash", rsvpText:"Savol, tilak yoki tashrifingizni tasdiqlash uchun tashkilotchimizga yozing", footer:"Sizni kutamiz, In sha Alloh" },
+    ru:{ eyebrow:"Никах-той", introLine:"Просим вас стать свидетелями бракосочетания, дарованного Всевышним",
+      scrollCue:"Листайте вниз", verseTr:"Всевышний создал для вас спутников жизни из вас самих, чтобы вы нашли в них покой, и вложил между вами любовь и милосердие. (смысл 21-го аята суры Ар-Рум)",
+      dateTitle:"Дата торжества", dateSoon:"Дата уточняется", cdDays:"Дней", cdHours:"Часов", cdMins:"Минут", cdSecs:"Секунд",
+      venueTitle:"Место проведения", venueName:"Место проведения торжества", venueAddr:"Точный адрес можно посмотреть на карте по кнопке ниже", mapBtn:"Открыть на карте",
+      dressTitle:"Дресс-код", dressText:"Для нас важнее всего ваше присутствие. Просим одеться в бордово-золотых тонах, сдержанно и в соответствии с исламскими нормами.",
+      rsvpTitle:"Подтверждение присутствия", rsvpText:"По вопросам, пожеланиям или для подтверждения присутствия пишите нашему организатору", footer:"Ждём вас, ин ша Аллах" },
+    cz:{ eyebrow:"Svatba (nikáh)", introLine:"Zveme vás jako svědky sňatku, který nám daroval Bůh",
+      scrollCue:"Posuňte dolů", verseTr:"Bůh pro vás stvořil životní druhy z vás samých, abyste v nich nalezli klid, a vložil mezi vás lásku a milosrdenství. (smysl 21. verše súry Ar-Rúm)",
+      dateTitle:"Datum obřadu", dateSoon:"Datum bude upřesněno", cdDays:"Dní", cdHours:"Hodin", cdMins:"Minut", cdSecs:"Sekund",
+      venueTitle:"Místo konání", venueName:"Místo konání obřadu", venueAddr:"Přesnou adresu najdete na mapě po kliknutí níže", mapBtn:"Zobrazit na mapě",
+      dressTitle:"Dress code", dressText:"Nejdůležitější je pro nás vaše přítomnost. Prosíme o oblečení v bordó a zlatých tónech, decentní a v souladu s islámskými zásadami.",
+      rsvpTitle:"Potvrzení účasti", rsvpText:"S dotazy, přáním nebo potvrzením účasti pište prosím našemu organizátorovi", footer:"Těšíme se na vás, in šá' Alláh" },
+    en:{ eyebrow:"Nikah Wedding", introLine:"You are invited to witness a marriage blessed by God",
+      scrollCue:"Scroll down", verseTr:"God created for you partners from among yourselves, that you may find peace in them, and placed between you love and mercy. (meaning of Surah Ar-Rum, 30:21)",
+      dateTitle:"Wedding date", dateSoon:"Date to be announced", cdDays:"Days", cdHours:"Hours", cdMins:"Mins", cdSecs:"Secs",
+      venueTitle:"Venue", venueName:"Wedding venue", venueAddr:"The exact address is shown on the map via the button below", mapBtn:"View on map",
+      dressTitle:"Dress code", dressText:"Your presence matters most to us. Please dress modestly in maroon and gold tones, in keeping with Islamic guidelines.",
+      rsvpTitle:"RSVP", rsvpText:"For questions, wishes, or to confirm your attendance, please contact our organizer", footer:"We look forward to seeing you, in shaa Allah" }
+  };
+
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if(i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+    });
+    document.getElementById('groomName').textContent = GROOM[lang] || GROOM.uz;
+    document.getElementById('brideName').textContent = BRIDE[lang] || BRIDE.uz;
+    document.querySelectorAll('.langbar button').forEach(b=> b.classList.toggle('active', b.dataset.lang===lang));
+    renderDate(lang);
+  }
+
+  document.querySelectorAll('.langbar button').forEach(btn=>{
+    btn.addEventListener('click', ()=> applyLang(btn.dataset.lang));
+  });
+
+  // date / countdown
+  const monthNames = {
+    uz:['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'],
+    ru:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+    cz:['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'],
+    en:['January','February','March','April','May','June','July','August','September','October','November','December']
+  };
+  const weekdayNames = {
+    uz:['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'],
+    ru:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
+    cz:['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'],
+    en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+  };
+  let currentLang = 'uz';
+  function renderDate(lang){
+    if(!WEDDING_DATE) return;
+    document.getElementById('dateMonth').textContent = monthNames[lang][WEDDING_DATE.getMonth()] + ' ' + WEDDING_DATE.getFullYear();
+    document.getElementById('dateDay').textContent = WEDDING_DATE.getDate();
+    document.getElementById('dateWeekday').textContent = weekdayNames[lang][WEDDING_DATE.getDay()];
+  }
+  if(WEDDING_DATE){
+    document.getElementById('dateWeekday').removeAttribute('data-i18n');
+    document.getElementById('countdown').hidden = false;
+    function tick(){
+      const diff = WEDDING_DATE - new Date();
+      if(diff <= 0){ return; }
+      const d = Math.floor(diff/86400000);
+      const h = Math.floor(diff%86400000/3600000);
+      const m = Math.floor(diff%3600000/60000);
+      const s = Math.floor(diff%60000/1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2,'0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  if(MAP_URL) document.getElementById('mapBtn').href = MAP_URL;
+  if(WA_NUMBER) document.getElementById('waBtn').href = 'https://wa.me/' + WA_NUMBER;
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  applyLang('uz');
+})();
+</script>
+</body>
+</html>
