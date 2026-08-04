@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <!--
@@ -5,30 +6,23 @@
   NIKOH TO'YI TAKLIFNOMASI — GITHUB PAGES UCHUN TAYYOR
   Kuyov: Azizxon | Kelin: Marjona
   Sana: 30-Avgust, 2026 — Soat 16:00
-  ===================================================================
-  TAHRIRLASH UCHUN:
-  1. WEDDING_DATE = new Date('2026-08-30T16:00:00')
-  2. MAP_URL = 'https://maps.app.goo.gl/8eY7Qs59ufEarmd86?g_st=it'
-  3. WA_NUMBER = '998901234567' (WhatsApp raqamingiz boshida + belgisiz)
+  Lokatsiya: Turkestan Restaurace, Bořivojova 883/116, 130 00 Praha 3-Žižkov
   ===================================================================
 -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Nikoh to'yi taklifnomasi — Azizxon & Marjona</title>
-
 <!-- Open Graph / WhatsApp / Telegram sharing meta tags -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nikoh to'yi taklifnomasi — Azizxon & Marjona">
 <meta property="og:description" content="Sizni 30-Avgust soat 16:00 da bo'lib o'tadigan nikoh to'yimizga lutfan taklif etamiz.">
 <meta property="og:image" content="https://raw.githubusercontent.com/username/repository/main/assets/preview.png">
 <meta name="theme-color" content="#1a0508">
-
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Yeseva+One&display=swap" rel="stylesheet">
-
 <style>
   :root {
     --maroon-950: #1a0508;
@@ -45,10 +39,8 @@
     --line: rgba(205, 168, 84, 0.45);
     --gold-glow: rgba(205, 168, 84, 0.3);
   }
-
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-
   body {
     margin: 0;
     background: var(--maroon-950);
@@ -58,7 +50,6 @@
     overflow-x: hidden;
     position: relative;
   }
-
   /* Particle Canvas */
   #dustCanvas {
     position: fixed;
@@ -68,7 +59,6 @@
     z-index: 1;
     opacity: 0.75;
   }
-
   /* ===================================================================
      INITIAL LANGUAGE SELECTION OVERLAY (GATEWAY)
      =================================================================== */
@@ -85,13 +75,11 @@
     text-align: center;
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
   }
-
   .lang-gate-overlay.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
-
   .lang-gate-card {
     background: rgba(44, 9, 16, 0.85);
     border: 1px solid var(--gold-400);
@@ -104,26 +92,22 @@
     -webkit-backdrop-filter: blur(12px);
     animation: gatePulse 3s infinite ease-in-out alternate;
   }
-
   @keyframes gatePulse {
     0% { box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 25px rgba(205, 168, 84, 0.2); }
     100% { box-shadow: 0 30px 90px rgba(0,0,0,0.9), 0 0 50px rgba(205, 168, 84, 0.5); }
   }
-
   .lang-gate-bismillah {
     font-family: 'Amiri', serif;
     font-size: 26px;
     color: var(--gold-300);
     margin-bottom: 20px;
   }
-
   .lang-gate-title {
     font-family: 'Yeseva One', serif;
     font-size: 24px;
     color: var(--gold-200);
     margin: 0 0 8px;
   }
-
   .lang-gate-subtitle {
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
@@ -133,13 +117,11 @@
     opacity: 0.8;
     margin-bottom: 30px;
   }
-
   .lang-gate-options {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-
   .lang-gate-btn {
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
@@ -158,17 +140,14 @@
     justify-content: space-between;
     box-shadow: 0 6px 20px rgba(205,168,84,0.3);
   }
-
   .lang-gate-btn:hover {
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 10px 30px rgba(205,168,84,0.6);
     background: linear-gradient(135deg, var(--gold-200) 0%, var(--gold-300) 100%);
   }
-
   .lang-gate-btn .flag {
     font-size: 18px;
   }
-
   /* ===================================================================
      HEADER & NAV BAR
      =================================================================== */
@@ -184,12 +163,10 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
-
   .langbar {
     display: flex;
     gap: 6px;
   }
-
   .langbar button {
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
@@ -203,19 +180,16 @@
     cursor: pointer;
     transition: all 0.3s ease;
   }
-
   .langbar button:hover {
     border-color: var(--gold-300);
     background: rgba(205, 168, 84, 0.15);
   }
-
   .langbar button.active {
     background: var(--gold-400);
     color: var(--maroon-950);
     border-color: var(--gold-400);
     box-shadow: 0 0 12px var(--gold-glow);
   }
-
   .sound-btn {
     background: rgba(38, 8, 12, 0.6);
     border: 1px solid var(--line);
@@ -226,19 +200,16 @@
     cursor: pointer;
     transition: all 0.3s ease;
   }
-
   .sound-btn.playing {
     background: var(--gold-400);
     color: var(--maroon-950);
     border-color: var(--gold-400);
     animation: pulseGlow 2s infinite;
   }
-
   @keyframes pulseGlow {
     0%, 100% { box-shadow: 0 0 6px rgba(205, 168, 84, 0.4); }
     50% { box-shadow: 0 0 16px rgba(205, 168, 84, 0.8); }
   }
-
   /* ===================================================================
      MAIN CONTENT & SECTIONS
      =================================================================== */
@@ -246,7 +217,6 @@
     position: relative;
     z-index: 2;
   }
-
   section {
     padding: 80px 24px;
     max-width: 600px;
@@ -254,7 +224,6 @@
     text-align: center;
     position: relative;
   }
-
   /* HERO */
   .hero {
     min-height: 100vh;
@@ -265,14 +234,12 @@
     padding-top: 80px;
     padding-bottom: 40px;
   }
-
   .ornament-header {
     width: 140px;
     height: auto;
     margin-bottom: 24px;
     filter: drop-shadow(0 4px 14px rgba(205,168,84,0.4));
   }
-
   .bismillah {
     font-family: 'Amiri', serif;
     font-size: clamp(24px, 6.5vw, 34px);
@@ -281,7 +248,6 @@
     line-height: 1.6;
     text-shadow: 0 2px 12px rgba(205, 168, 84, 0.35);
   }
-
   .eyebrow {
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
@@ -291,7 +257,6 @@
     color: var(--gold-300);
     margin-bottom: 16px;
   }
-
   .names {
     font-family: 'Yeseva One', serif;
     font-size: clamp(34px, 9vw, 54px);
@@ -300,14 +265,12 @@
     margin: 0 0 12px;
     text-shadow: 0 4px 24px rgba(0,0,0,0.6);
   }
-
   .amp {
     color: var(--gold-400);
     font-family: 'Amiri', serif;
     font-size: 0.85em;
     margin: 0 8px;
   }
-
   .intro-line {
     font-style: italic;
     color: var(--ivory-100);
@@ -316,7 +279,6 @@
     max-width: 440px;
     margin: 16px auto 0;
   }
-
   .scroll-cue {
     margin-top: 44px;
     font-family: 'Montserrat', sans-serif;
@@ -330,14 +292,12 @@
     align-items: center;
     gap: 8px;
   }
-
   .scroll-icon {
     width: 20px; height: 30px;
     border: 1px solid var(--gold-400);
     border-radius: 12px;
     position: relative;
   }
-
   .scroll-icon::after {
     content: '';
     position: absolute;
@@ -348,13 +308,11 @@
     border-radius: 2px;
     animation: scrollDot 2s infinite ease-in-out;
   }
-
   @keyframes scrollDot {
     0% { transform: translate(-50%, 0); opacity: 1; }
     80% { transform: translate(-50%, 12px); opacity: 0; }
     100% { transform: translate(-50%, 0); opacity: 0; }
   }
-
   /* Reveal logic */
   .reveal {
     opacity: 0;
@@ -365,19 +323,16 @@
     opacity: 1;
     transform: translateY(0);
   }
-
   .divider {
     width: 80px; height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
     margin: 0 auto 32px;
   }
-
   .corner-symbol {
     width: 40px; height: 40px;
     margin: 0 auto 20px;
     opacity: 0.85;
   }
-
   h2.section-title {
     font-family: 'Yeseva One', serif;
     font-weight: 400;
@@ -385,7 +340,6 @@
     color: var(--gold-200);
     margin: 0 0 24px;
   }
-
   /* VERSE */
   .verse-card {
     background: rgba(44, 9, 16, 0.65);
@@ -396,7 +350,7 @@
     position: relative;
   }
   .verse-card::before {
-    content: '“';
+    content: '"';
     font-family: 'Yeseva One', serif;
     font-size: 80px;
     color: var(--gold-glow);
@@ -404,7 +358,6 @@
     top: -10px; left: 20px;
     line-height: 1;
   }
-
   .verse-ar {
     font-family: 'Amiri', serif;
     font-size: clamp(20px, 5.5vw, 25px);
@@ -413,7 +366,6 @@
     margin-bottom: 20px;
     direction: rtl;
   }
-
   .verse-tr {
     font-style: italic;
     font-size: 15px;
@@ -421,7 +373,6 @@
     line-height: 1.8;
     margin: 0;
   }
-
   /* DATE CARD */
   .date-card {
     background: linear-gradient(145deg, #faf5eb 0%, #f1e4ce 100%);
@@ -433,7 +384,6 @@
     position: relative;
     overflow: hidden;
   }
-
   .date-card::before {
     content: '';
     position: absolute;
@@ -441,14 +391,12 @@
     height: 5px;
     background: linear-gradient(90deg, var(--maroon-800), var(--gold-400), var(--maroon-800));
   }
-
   .date-month {
     font-family: 'Yeseva One', serif;
     font-size: 22px;
     color: var(--maroon-800);
     margin-bottom: 12px;
   }
-
   .date-big {
     font-family: 'Yeseva One', serif;
     font-size: clamp(58px, 16vw, 80px);
@@ -456,7 +404,6 @@
     line-height: 1;
     margin: 8px 0;
   }
-
   .date-weekday {
     font-family: 'Montserrat', sans-serif;
     font-size: 13px;
@@ -466,7 +413,6 @@
     color: var(--maroon-600);
     margin-top: 8px;
   }
-
   .time-badge {
     display: inline-block;
     margin-top: 16px;
@@ -480,7 +426,6 @@
     border-radius: 999px;
     box-shadow: 0 4px 12px rgba(54,13,19,0.25);
   }
-
   /* COUNTDOWN */
   .countdown {
     display: flex;
@@ -489,9 +434,7 @@
     margin-top: 32px;
     flex-wrap: wrap;
   }
-
   .cd-box { min-width: 68px; }
-
   .cd-num {
     font-family: 'Yeseva One', serif;
     font-size: 26px;
@@ -504,7 +447,6 @@
     margin: 0 auto 8px;
     box-shadow: 0 4px 10px rgba(54,13,19,0.15);
   }
-
   .cd-label {
     font-family: 'Montserrat', sans-serif;
     font-size: 10px;
@@ -513,7 +455,6 @@
     text-transform: uppercase;
     color: var(--maroon-800);
   }
-
   .calendar-actions {
     display: flex;
     gap: 10px;
@@ -521,7 +462,6 @@
     margin-top: 26px;
     flex-wrap: wrap;
   }
-
   .cal-btn {
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
@@ -536,12 +476,10 @@
     cursor: pointer;
     transition: all 0.25s ease;
   }
-
   .cal-btn:hover {
     background: var(--maroon-900);
     color: var(--ivory-50);
   }
-
   /* VENUE & MAP */
   .venue-card {
     background: rgba(44, 9, 16, 0.65);
@@ -550,14 +488,12 @@
     padding: 36px 24px;
     box-shadow: 0 14px 35px rgba(0,0,0,0.45);
   }
-
   .venue-name {
     font-family: 'Yeseva One', serif;
     font-size: 24px;
     color: var(--gold-200);
     margin-bottom: 12px;
   }
-
   .venue-address-box {
     background: rgba(26, 5, 8, 0.7);
     border: 1px dashed var(--gold-400);
@@ -566,7 +502,6 @@
     margin: 18px 0 26px;
     text-align: center;
   }
-
   .venue-address-title {
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
@@ -576,25 +511,21 @@
     color: var(--gold-300);
     margin-bottom: 6px;
   }
-
   .venue-addr {
     color: var(--ivory-50);
     font-size: 15px;
     line-height: 1.7;
     margin: 0;
   }
-
   .btn-group {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
   }
-
   @media (min-width: 480px) {
     .btn-group { flex-direction: row; justify-content: center; }
   }
-
   .map-btn, .secondary-btn {
     display: inline-flex;
     align-items: center;
@@ -611,238 +542,26 @@
     cursor: pointer;
     transition: all 0.3s ease;
   }
-
   .map-btn {
     color: var(--maroon-950);
     background: var(--gold-400);
     border: 1px solid var(--gold-400);
     box-shadow: 0 6px 20px rgba(205,168,84,0.35);
   }
-
   .map-btn:hover {
     background: var(--gold-300);
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(205,168,84,0.55);
   }
-
   .secondary-btn {
     color: var(--gold-300);
     background: transparent;
     border: 1px solid var(--line);
   }
-
   .secondary-btn:hover {
     background: rgba(205, 168, 84, 0.12);
     border-color: var(--gold-300);
   }
-
-  /* DRESS CODE */
-  .dress-card {
-    background: rgba(44, 9, 16, 0.65);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 36px 24px;
-    box-shadow: 0 14px 35px rgba(0,0,0,0.45);
-  }
-
-  .palette {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin: 24px 0;
-  }
-
-  .swatch-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .swatch {
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    border: 2px solid var(--gold-300);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    transition: transform 0.3s ease;
-  }
-
-  .swatch:hover { transform: scale(1.15); }
-
-  .swatch-name {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--gold-200);
-  }
-
-  .dress-text {
-    color: var(--ivory-100);
-    font-size: 15px;
-    line-height: 1.8;
-    max-width: 440px;
-    margin: 0 auto;
-  }
-
-  /* RSVP */
-  .rsvp-card {
-    background: linear-gradient(180deg, rgba(74, 18, 28, 0.75) 0%, rgba(44, 9, 16, 0.85) 100%);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 40px 24px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
-  }
-
-  .rsvp-text {
-    color: var(--ivory-100);
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 28px;
-    max-width: 420px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .wa-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--maroon-950);
-    background: var(--gold-400);
-    padding: 16px 32px;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(205,168,84,0.35);
-  }
-
-  .wa-btn:hover {
-    background: var(--gold-300);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(205,168,84,0.5);
-  }
-
-  .rsvp-form-btn { margin-top: 14px; }
-
-  /* RSVP MODAL */
-  .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(15, 3, 5, 0.88);
-    backdrop-filter: blur(8px);
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-
-  .modal-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .modal-card {
-    background: var(--maroon-900);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    max-width: 460px;
-    width: 100%;
-    padding: 32px 24px;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
-  }
-
-  .modal-overlay.active .modal-card { transform: translateY(0); }
-
-  .close-modal {
-    position: absolute;
-    top: 16px; right: 16px;
-    background: transparent;
-    border: none;
-    color: var(--gold-300);
-    font-size: 26px;
-    cursor: pointer;
-  }
-
-  .modal-title {
-    font-family: 'Yeseva One', serif;
-    font-size: 22px;
-    color: var(--gold-200);
-    margin: 0 0 20px;
-    text-align: center;
-  }
-
-  .form-group {
-    margin-bottom: 18px;
-    text-align: left;
-  }
-
-  .form-group label {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold-300);
-    margin-bottom: 6px;
-  }
-
-  .form-control {
-    width: 100%;
-    padding: 12px 14px;
-    background: rgba(26, 5, 8, 0.8);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    color: var(--ivory-50);
-    font-family: 'PT Serif', serif;
-    font-size: 14px;
-    transition: border-color 0.25s ease;
-  }
-
-  .form-control:focus {
-    outline: none;
-    border-color: var(--gold-300);
-    box-shadow: 0 0 8px var(--gold-glow);
-  }
-
-  .radio-group { display: flex; gap: 12px; }
-
-  .radio-btn {
-    flex: 1;
-    padding: 10px;
-    background: rgba(26, 5, 8, 0.8);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    text-align: center;
-    color: var(--ivory-100);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  .radio-btn input { display: none; }
-
-  .radio-btn.selected {
-    background: var(--gold-400);
-    color: var(--maroon-950);
-    border-color: var(--gold-400);
-    font-weight: 600;
-  }
-
   /* TOAST */
   .toast {
     position: fixed;
@@ -861,7 +580,6 @@
     transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
-
   /* FOOTER */
   footer {
     text-align: center;
@@ -875,7 +593,6 @@
     position: relative;
     z-index: 2;
   }
-
   footer::before {
     content: '';
     display: block;
@@ -887,10 +604,8 @@
 </style>
 </head>
 <body>
-
 <!-- Dust Particles Canvas -->
 <canvas id="dustCanvas"></canvas>
-
 <!-- ===================================================================
      INITIAL LANGUAGE SELECTION OVERLAY (FIRST SCREEN)
      =================================================================== -->
@@ -899,7 +614,6 @@
     <div class="lang-gate-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <h2 class="lang-gate-title">Nikoh To'yi Taklifnomasi</h2>
     <div class="lang-gate-subtitle">Tilni tanlang / Выберите язык</div>
-
     <div class="lang-gate-options">
       <button class="lang-gate-btn" onclick="selectInitialLang('uz')">
         <span>O'zbekcha</span>
@@ -920,7 +634,6 @@
     </div>
   </div>
 </div>
-
 <!-- TOP NAV BAR (HEADER) -->
 <header class="header-nav">
   <div class="langbar" role="group" aria-label="Til tanlash">
@@ -929,7 +642,6 @@
     <button data-lang="cz">CZ</button>
     <button data-lang="en">EN</button>
   </div>
-
   <button class="sound-btn" id="soundBtn" aria-label="Musiqani yoqish/o'chirish" title="Foni musiqasi">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 18V5l12-2v13"></path>
@@ -938,7 +650,6 @@
     </svg>
   </button>
 </header>
-
 <main>
   <!-- HERO SECTION -->
   <section class="hero">
@@ -948,9 +659,7 @@
       <path d="M50 10 L58 42 L90 50 L58 58 L50 90 L42 58 L10 50 L42 42 Z" fill="none" stroke="#cda854" stroke-width="1.2"/>
       <circle cx="50" cy="50" r="6" fill="#cda854"/>
     </svg>
-
     <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-
     <div class="eyebrow" data-i18n="eyebrow">Nikoh to'yi</div>
     
     <div class="names-wrapper">
@@ -960,15 +669,12 @@
         <span id="brideName">Marjona</span>
       </h1>
     </div>
-
     <p class="intro-line" data-i18n="introLine">Alloh taolo yaratgan ikki qalbning nikohiga guvoh bo'lishingizni so'raymiz</p>
-
     <div class="scroll-cue">
       <span data-i18n="scrollCue">Pastga suring</span>
       <div class="scroll-icon"></div>
     </div>
   </section>
-
   <!-- QURAN VERSE SECTION -->
   <section class="reveal">
     <div class="corner-symbol">
@@ -980,7 +686,6 @@
       <p class="verse-tr" data-i18n="verseTr">Alloh sizlar uchun o'zlaringizdan juftlar yaratdi — ularda oromingiz bo'lsin deb — va orangizga mehr hamda rahm-shafqat qo'ydi. (Rum surasi, 21-oyat mazmuni)</p>
     </div>
   </section>
-
   <!-- DATE & COUNTDOWN SECTION -->
   <section class="reveal">
     <div class="divider"></div>
@@ -991,33 +696,29 @@
       <div class="date-big" id="dateDay">30</div>
       <div class="date-weekday" id="dateWeekday" data-i18n="dateSoon">Yakshanba</div>
       <div class="time-badge">Soat: 16:00</div>
-
       <div class="countdown" id="countdown">
         <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-label" data-i18n="cdDays">Kun</div></div>
         <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-label" data-i18n="cdHours">Soat</div></div>
         <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-label" data-i18n="cdMins">Daqiqa</div></div>
         <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-label" data-i18n="cdSecs">Soniya</div></div>
       </div>
-
       <div class="calendar-actions">
         <button class="cal-btn" id="gCalBtn" data-i18n="gCalBtn">+ Google Kalendar</button>
         <button class="cal-btn" id="icsBtn" data-i18n="icsBtn">+ Apple / iCal</button>
       </div>
     </div>
   </section>
-
   <!-- VENUE & LOCATION SECTION -->
   <section class="reveal">
     <div class="divider"></div>
     <h2 class="section-title" data-i18n="venueTitle">Manzil & Lokatsiya</h2>
     
     <div class="venue-card">
-      <div class="venue-name" data-i18n="venueName">To'y marosimi restorani</div>
-
+      <div class="venue-name" data-i18n="venueName">Turkestan Restaurace</div>
       <!-- Visible Address text box below venue -->
       <div class="venue-address-box">
         <div class="venue-address-title" data-i18n="venueAddressTitle">Aniq Manzil:</div>
-        <p class="venue-addr" id="venueAddrText" data-i18n="venueAddr">Toshkent shahri, Restoran / To'yxona manzili (Xaritada ko'rish tugmasini bosing)</p>
+        <p class="venue-addr" id="venueAddrText" data-i18n="venueAddr">Turkestan Restaurace — Bořivojova 883/116, 130 00 Praha 3-Žižkov</p>
       </div>
       
       <div class="btn-group">
@@ -1032,131 +733,30 @@
       </div>
     </div>
   </section>
-
-  <!-- DRESS CODE SECTION -->
-  <section class="reveal">
-    <div class="divider"></div>
-    <h2 class="section-title" data-i18n="dressTitle">Kiyinish uslubi</h2>
-    
-    <div class="dress-card">
-      <div class="palette">
-        <div class="swatch-item">
-          <div class="swatch" style="background:#551620;" title="Bordo"></div>
-          <span class="swatch-name">Bordo</span>
-        </div>
-        <div class="swatch-item">
-          <div class="swatch" style="background:#cda854;" title="Oltin"></div>
-          <span class="swatch-name">Oltin</span>
-        </div>
-        <div class="swatch-item">
-          <div class="swatch" style="background:#f8f1e4;" title="Krem"></div>
-          <span class="swatch-name">Krem</span>
-        </div>
-        <div class="swatch-item">
-          <div class="swatch" style="background:#26080c;" title="To'q Bordo"></div>
-          <span class="swatch-name">To'q Bordo</span>
-        </div>
-      </div>
-      <p class="dress-text" data-i18n="dressText">Bizga eng muhimi — sizning tashrifingiz. Bordo va oltin ranglar ohangida, odob-axloq va Islom qoidalariga mos, salobatli kiyinishingizni so'raymiz.</p>
-    </div>
-  </section>
-
-  <!-- RSVP SECTION -->
-  <section class="reveal">
-    <div class="divider"></div>
-    <h2 class="section-title" data-i18n="rsvpTitle">Tashrifni tasdiqlash</h2>
-    
-    <div class="rsvp-card">
-      <p class="rsvp-text" data-i18n="rsvpText">Savol, tilak yoki tashrifingizni tasdiqlash uchun tashkilotchimizga yozing</p>
-      
-      <div class="btn-group">
-        <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-          <span data-i18n="waBtn">WhatsApp orqali yozish</span>
-        </a>
-      </div>
-
-      <div class="rsvp-form-btn">
-        <button class="secondary-btn" id="openRsvpModalBtn">
-          <span data-i18n="openRsvpModal">Tashrif shaklini to'ldirish</span>
-        </button>
-      </div>
-    </div>
-  </section>
 </main>
-
 <footer>
   <div data-i18n="footer">Sizni kutamiz, In sha Alloh</div>
 </footer>
-
-<!-- RSVP MODAL -->
-<div class="modal-overlay" id="rsvpModal">
-  <div class="modal-card">
-    <button class="close-modal" id="closeRsvpModal">&times;</button>
-    <h3 class="modal-title" data-i18n="rsvpModalTitle">Tashrifni tasdiqlash</h3>
-    
-    <form id="rsvpForm">
-      <div class="form-group">
-        <label for="guestName" data-i18n="labelName">Ismingiz va Familiyangiz</label>
-        <input type="text" id="guestName" class="form-control" placeholder="Masalan: Ali Valiyev" required>
-      </div>
-
-      <div class="form-group">
-        <label data-i18n="labelAttendance">Tashrifingiz</label>
-        <div class="radio-group">
-          <label class="radio-btn selected" id="radioYes">
-            <input type="radio" name="attendance" value="yes" checked>
-            <span data-i18n="optYes">Albatta boraman</span>
-          </label>
-          <label class="radio-btn" id="radioNo">
-            <input type="radio" name="attendance" value="no">
-            <span data-i18n="optNo">Afsuski borolmayman</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="form-group" id="guestsCountGroup">
-        <label for="guestCount" data-i18n="labelCount">Mehmonlar soni (o'zingiz bilan)</label>
-        <input type="number" id="guestCount" class="form-control" value="1" min="1" max="10">
-      </div>
-
-      <div class="form-group">
-        <label for="guestWish" data-i18n="labelWish">Ezgu tilagingiz / Izoh</label>
-        <textarea id="guestWish" class="form-control" rows="3" placeholder="Tilaklaringiz..."></textarea>
-      </div>
-
-      <button type="submit" class="map-btn" style="width:100%; border:none; margin-top:10px;">
-        <span data-i18n="sendRsvp">Yuborish (WhatsApp)</span>
-      </button>
-    </form>
-  </div>
-</div>
-
 <!-- TOAST -->
 <div class="toast" id="toast">Manzil nusxalandi!</div>
-
 <script>
 // Initial Language Gate Selector
 function selectInitialLang(lang) {
   applyLang(lang);
   const gate = document.getElementById('langGate');
   gate.classList.add('hidden');
-
   // Trigger reveal elements in viewport after entering
   setTimeout(() => {
     window.dispatchEvent(new Event('scroll'));
   }, 100);
 }
-
 (function(){
   // ====== TAHRIRLASH UCHUN O'ZGARUVCHILAR ======
   const WEDDING_DATE = new Date('2026-08-30T16:00:00'); // 30-avgust 2026, soat 16:00
-  const WA_NUMBER = ''; // Masalan: '998901234567' (+ belgisisiz)
   const MAP_URL = 'https://maps.app.goo.gl/8eY7Qs59ufEarmd86?g_st=it';
   const GROOM = { uz:'Azizxon', ru:'Азизхон', cz:'Azizchon', en:'Azizkhon' };
   const BRIDE = { uz:'Marjona', ru:'Маржона', cz:'Maržona', en:'Marjona' };
   // ================================================
-
   const i18n = {
     uz: {
       eyebrow: "Nikoh to'yi",
@@ -1169,25 +769,11 @@ function selectInitialLang(lang) {
       gCalBtn: "+ Google Kalendar",
       icsBtn: "+ Apple / iCal",
       venueTitle: "Manzil & Lokatsiya",
-      venueName: "To'y marosimi restorani",
+      venueName: "Turkestan Restaurace",
       venueAddressTitle: "Aniq Manzil:",
-      venueAddr: "Toshkent shahri, Restoran / To'yxona manzili (Xaritada ko'rish tugmasini bosing)",
+      venueAddr: "Turkestan Restaurace — Bořivojova 883/116, 130 00 Praha 3-Žižkov",
       mapBtn: "Xaritada ko'rish",
       copyAddrBtn: "Manzilni nusxalash",
-      dressTitle: "Kiyinish uslubi",
-      dressText: "Bizga eng muhimi — sizning tashrifingiz. Bordo va oltin ranglar ohangida, odob-axloq va Islom qoidalariga mos, salobatli kiyinishingizni so'raymiz.",
-      rsvpTitle: "Tashrifni tasdiqlash",
-      rsvpText: "Savol, tilak yoki tashrifingizni tasdiqlash uchun tashkilotchimizga yozing",
-      waBtn: "WhatsApp orqali yozish",
-      openRsvpModal: "Tashrif shaklini to'ldirish",
-      rsvpModalTitle: "Tashrifni tasdiqlash",
-      labelName: "Ismingiz va Familiyangiz",
-      labelAttendance: "Tashrifingiz",
-      optYes: "Albatta boraman",
-      optNo: "Afsuski borolmayman",
-      labelCount: "Mehmonlar soni",
-      labelWish: "Ezgu tilagingiz / Izoh",
-      sendRsvp: "Yuborish (WhatsApp)",
       footer: "Sizni kutamiz, In sha Alloh",
       copiedToast: "Manzil nusxalandi!"
     },
@@ -1202,25 +788,11 @@ function selectInitialLang(lang) {
       gCalBtn: "+ Google Календарь",
       icsBtn: "+ Apple / iCal",
       venueTitle: "Место и локация",
-      venueName: "Ресторан торжества",
+      venueName: "Turkestan Restaurace",
       venueAddressTitle: "Точный адрес:",
-      venueAddr: "г. Ташкент, Адрес ресторана / Банкетного зала (Нажмите кнопку Ниже)",
+      venueAddr: "Turkestan Restaurace — Bořivojova 883/116, 130 00 Praha 3-Žižkov",
       mapBtn: "Открыть на карте",
       copyAddrBtn: "Скопировать адрес",
-      dressTitle: "Дресс-код",
-      dressText: "Для нас важнее всего ваше присутствие. Просим одеться в бордово-золотых тонах, сдержанно и в соответствии с исламскими нормами.",
-      rsvpTitle: "Подтверждение присутствия",
-      rsvpText: "По вопросам, пожеланиям или для подтверждения присутствия пишите нашему организатору",
-      waBtn: "Написать в WhatsApp",
-      openRsvpModal: "Заполнить форму присутствия",
-      rsvpModalTitle: "Подтверждение присутствия",
-      labelName: "Ваше имя и фамилия",
-      labelAttendance: "Ваше присутствие",
-      optYes: "Обязательно приду",
-      optNo: "К сожалению, не смогу",
-      labelCount: "Количество гостей",
-      labelWish: "Пожелания / Комментарий",
-      sendRsvp: "Отправить (WhatsApp)",
       footer: "Ждём вас, ин ша Аллах",
       copiedToast: "Адрес скопирован!"
     },
@@ -1235,25 +807,11 @@ function selectInitialLang(lang) {
       gCalBtn: "+ Google Kalendář",
       icsBtn: "+ Apple / iCal",
       venueTitle: "Místo & Lokace",
-      venueName: "Místo konání obřadu",
+      venueName: "Turkestan Restaurace",
       venueAddressTitle: "Přesná adresa:",
-      venueAddr: "Toshkent, Místo konání obřadu (Zobrazit na mapě níže)",
+      venueAddr: "Turkestan Restaurace — Bořivojova 883/116, 130 00 Praha 3-Žižkov",
       mapBtn: "Zobrazit na mapě",
       copyAddrBtn: "Kopírovat adresu",
-      dressTitle: "Dress code",
-      dressText: "Nejdůležitější je pro nás vaše přítomnost. Prosíme o oblečení v bordó a zlatých tónech, decentní a v souladu s islámskými zásadami.",
-      rsvpTitle: "Potvrzení účasti",
-      rsvpText: "S dotazy, přáním nebo potvrzením účasti pište prosím našemu organizátorovi",
-      waBtn: "Napsat přes WhatsApp",
-      openRsvpModal: "Vyplnit formulář účasti",
-      rsvpModalTitle: "Potvrzení účasti",
-      labelName: "Vaše jméno a příjmení",
-      labelAttendance: "Vaše účast",
-      optYes: "Určitě přijdu",
-      optNo: "Bohužel se nemohu zúčastnit",
-      labelCount: "Počet hostů",
-      labelWish: "Přání / Poznámka",
-      sendRsvp: "Odeslat (WhatsApp)",
       footer: "Těšíme se na vás, in šá' Alláh",
       copiedToast: "Adresa zkopírována!"
     },
@@ -1268,32 +826,16 @@ function selectInitialLang(lang) {
       gCalBtn: "+ Google Calendar",
       icsBtn: "+ Apple / iCal",
       venueTitle: "Venue & Location",
-      venueName: "Wedding Banquet Hall",
+      venueName: "Turkestan Restaurace",
       venueAddressTitle: "Exact Address:",
-      venueAddr: "Tashkent City, Wedding Venue Address (Click button below to view on Map)",
+      venueAddr: "Turkestan Restaurace — Bořivojova 883/116, 130 00 Praha 3-Žižkov",
       mapBtn: "View on map",
       copyAddrBtn: "Copy Address",
-      dressTitle: "Dress code",
-      dressText: "Your presence matters most to us. Please dress modestly in maroon and gold tones, in keeping with Islamic guidelines.",
-      rsvpTitle: "RSVP",
-      rsvpText: "For questions, wishes, or to confirm your attendance, please contact our organizer",
-      waBtn: "Message via WhatsApp",
-      openRsvpModal: "Fill RSVP Form",
-      rsvpModalTitle: "RSVP Confirmation",
-      labelName: "Your Full Name",
-      labelAttendance: "Attendance Status",
-      optYes: "Joyfully Accepts",
-      optNo: "Regretfully Declines",
-      labelCount: "Number of Guests",
-      labelWish: "Warm Wishes / Note",
-      sendRsvp: "Send via WhatsApp",
       footer: "We look forward to seeing you, in shaa Allah",
       copiedToast: "Address copied!"
     }
   };
-
   let currentLang = 'uz';
-
   window.applyLang = function(lang){
     currentLang = lang;
     document.documentElement.lang = lang;
@@ -1306,11 +848,9 @@ function selectInitialLang(lang) {
     document.querySelectorAll('.langbar button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     renderDate(lang);
   };
-
   document.querySelectorAll('.langbar button').forEach(btn => {
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
   });
-
   // Date Rendering & Countdown
   const monthNames = {
     uz:['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentyabr','Oktyabr','Noyabr','Dekabr'],
@@ -1324,14 +864,12 @@ function selectInitialLang(lang) {
     cz:['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'],
     en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
   };
-
   function renderDate(lang){
     if(!WEDDING_DATE) return;
     document.getElementById('dateMonth').textContent = monthNames[lang][WEDDING_DATE.getMonth()] + ' ' + WEDDING_DATE.getFullYear();
     document.getElementById('dateDay').textContent = WEDDING_DATE.getDate();
     document.getElementById('dateWeekday').textContent = weekdayNames[lang][WEDDING_DATE.getDay()];
   }
-
   function tick(){
     const diff = WEDDING_DATE - new Date();
     if(diff <= 0) return;
@@ -1346,19 +884,17 @@ function selectInitialLang(lang) {
   }
   tick();
   setInterval(tick, 1000);
-
   // Calendar Event Integration
   document.getElementById('gCalBtn').addEventListener('click', () => {
     const title = encodeURIComponent(`${GROOM.uz} & ${BRIDE.uz} — Nikoh To'yi`);
-    const details = encodeURIComponent(`Nikoh to'yi marosimi. Manzil: ${MAP_URL}`);
-    const location = encodeURIComponent('Restoran / Wedding Banquet Hall');
+    const details = encodeURIComponent(`Nikoh to'yi marosimi. Manzil: Turkestan Restaurace, Bořivojova 883/116, 130 00 Praha 3-Žižkov. ${MAP_URL}`);
+    const location = encodeURIComponent('Turkestan Restaurace, Bořivojova 883/116, 130 00 Praha 3-Žižkov');
     const startStr = WEDDING_DATE.toISOString().replace(/-|:|\.\d\d\d/g, '');
     const endDate = new Date(WEDDING_DATE.getTime() + 4 * 3600000);
     const endStr = endDate.toISOString().replace(/-|:|\.\d\d\d/g, '');
     const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startStr}/${endStr}&details=${details}&location=${location}`;
     window.open(url, '_blank');
   });
-
   document.getElementById('icsBtn').addEventListener('click', () => {
     const startStr = WEDDING_DATE.toISOString().replace(/-|:|\.\d\d\d/g, '');
     const endDate = new Date(WEDDING_DATE.getTime() + 4 * 3600000);
@@ -1372,11 +908,10 @@ function selectInitialLang(lang) {
       `DTSTART:${startStr}`,
       `DTEND:${endStr}`,
       `DESCRIPTION:Nikoh to'yi marosimi`,
-      `LOCATION:${MAP_URL}`,
+      `LOCATION:Turkestan Restaurace\\, Bořivojova 883/116\\, 130 00 Praha 3-Žižkov`,
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
-
     const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
     const link = document.createElement('a');
     link.href = window.URL.createObjectURL(blob);
@@ -1385,96 +920,35 @@ function selectInitialLang(lang) {
     link.click();
     document.body.removeChild(link);
   });
-
-  // Map & Address Links
+  // Map Link
   if(MAP_URL) {
     document.getElementById('mapBtn').href = MAP_URL;
   }
-  
-  if(WA_NUMBER) {
-    document.getElementById('waBtn').href = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent("Assalomu alaykum! Nikoh to'yi bo'yicha savolim bor edi.");
-  } else {
-    document.getElementById('waBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      openRsvpModal();
-    });
-  }
-
   // Copy Address Toast
   document.getElementById('copyAddrBtn').addEventListener('click', () => {
     const textToCopy = `${document.getElementById('venueAddrText').textContent} - ${MAP_URL}`;
     navigator.clipboard.writeText(textToCopy).then(() => {
       showToast(i18n[currentLang].copiedToast || "Copied!");
     }).catch(() => {
-      showToast("https://maps.app.goo.gl/8eY7Qs59ufEarmd86?g_st=it");
+      showToast(MAP_URL);
     });
   });
-
   function showToast(msg) {
     const toast = document.getElementById('toast');
     toast.textContent = msg;
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3000);
   }
-
-  // Modal RSVP Handling
-  const rsvpModal = document.getElementById('rsvpModal');
-  const openModalBtn = document.getElementById('openRsvpModalBtn');
-  const closeModalBtn = document.getElementById('closeRsvpModal');
-
-  function openRsvpModal() { rsvpModal.classList.add('active'); }
-  function closeRsvpModal() { rsvpModal.classList.remove('active'); }
-
-  openModalBtn.addEventListener('click', openRsvpModal);
-  closeModalBtn.addEventListener('click', closeRsvpModal);
-  rsvpModal.addEventListener('click', (e) => { if(e.target === rsvpModal) closeRsvpModal(); });
-
-  const radioYes = document.getElementById('radioYes');
-  const radioNo = document.getElementById('radioNo');
-  const guestsCountGroup = document.getElementById('guestsCountGroup');
-
-  radioYes.addEventListener('click', () => {
-    radioYes.classList.add('selected');
-    radioNo.classList.remove('selected');
-    radioYes.querySelector('input').checked = true;
-    guestsCountGroup.style.display = 'block';
-  });
-
-  radioNo.addEventListener('click', () => {
-    radioNo.classList.add('selected');
-    radioYes.classList.remove('selected');
-    radioNo.querySelector('input').checked = true;
-    guestsCountGroup.style.display = 'none';
-  });
-
-  document.getElementById('rsvpForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('guestName').value;
-    const isAttending = document.querySelector('input[name="attendance"]:checked').value === 'yes';
-    const count = document.getElementById('guestCount').value;
-    const wish = document.getElementById('guestWish').value;
-
-    const statusText = isAttending ? `Albatta boraman (+${count} kishi)` : `Afsuski borolmayman`;
-    const message = `Assalomu alaykum!\n\nIsmim: ${name}\nTashrif: ${statusText}\n${wish ? 'Tilak: ' + wish : ''}`;
-
-    const targetNumber = WA_NUMBER || '998901234567';
-    window.open(`https://wa.me/${targetNumber}?text=` + encodeURIComponent(message), '_blank');
-    closeRsvpModal();
-  });
-
   // Scroll Reveal Observer
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
   // Audio Synthesizer Ambient Sound (Web Audio API)
   let audioCtx = null;
   let isPlayingSound = false;
   let synthNodes = [];
-
   const soundBtn = document.getElementById('soundBtn');
-
   soundBtn.addEventListener('click', () => {
     if(!isPlayingSound) {
       startAmbientSound();
@@ -1486,7 +960,6 @@ function selectInitialLang(lang) {
       isPlayingSound = false;
     }
   });
-
   function startAmbientSound() {
     if (!audioCtx) {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1494,37 +967,30 @@ function selectInitialLang(lang) {
     if (audioCtx.state === 'suspended') {
       audioCtx.resume();
     }
-
     const masterGain = audioCtx.createGain();
     masterGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
     masterGain.connect(audioCtx.destination);
     synthNodes.push(masterGain);
-
     const freqs = [130.81, 196.00, 261.63, 349.23, 392.00];
-
     freqs.forEach((freq, index) => {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
       const lfo = audioCtx.createOscillator();
       lfo.frequency.setValueAtTime(0.2 + index * 0.1, audioCtx.currentTime);
       const lfoGain = audioCtx.createGain();
       lfoGain.gain.setValueAtTime(1.5, audioCtx.currentTime);
       lfo.connect(osc.frequency);
       lfo.start();
-
       gain.gain.setValueAtTime(0.02 + (index % 2) * 0.015, audioCtx.currentTime);
       osc.connect(gain);
       gain.connect(masterGain);
-
       osc.start();
       synthNodes.push(osc, gain, lfo, lfoGain);
     });
   }
-
   function stopAmbientSound() {
     synthNodes.forEach(node => {
       if (node.stop) node.stop();
@@ -1532,20 +998,17 @@ function selectInitialLang(lang) {
     });
     synthNodes = [];
   }
-
   // Dust Canvas Animation
   const canvas = document.getElementById('dustCanvas');
   const ctx = canvas.getContext('2d');
   let width, height;
   let particles = [];
-
   function resizeCanvas() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
   }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
-
   for(let i = 0; i < 45; i++) {
     particles.push({
       x: Math.random() * width,
@@ -1556,7 +1019,6 @@ function selectInitialLang(lang) {
       alpha: Math.random() * 0.6 + 0.2
     });
   }
-
   function animateCanvas() {
     ctx.clearRect(0, 0, width, height);
     particles.forEach(p => {
@@ -1566,10 +1028,8 @@ function selectInitialLang(lang) {
       ctx.shadowBlur = 8;
       ctx.shadowColor = 'rgba(205, 168, 84, 0.8)';
       ctx.fill();
-
       p.y -= p.dY;
       p.x += p.dX;
-
       if(p.y < -10) {
         p.y = height + 10;
         p.x = Math.random() * width;
@@ -1578,10 +1038,8 @@ function selectInitialLang(lang) {
     requestAnimationFrame(animateCanvas);
   }
   animateCanvas();
-
   applyLang('uz');
 })();
 </script>
 </body>
 </html>
-
